@@ -7,31 +7,14 @@
 <style>
   * { box-sizing: border-box; }
   body { font-family: Arial, sans-serif; margin: 0; background: #f2f4f7; color: #222; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 22px; margin: 8px 0 4px; }
-  .sub { color: #555; font-size: 14px; margin-bottom: 14px; }
-  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
-          box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  label { display: block; font-size: 14px; margin: 10px 0 4px; font-weight: bold; }
-  input[type=text], input[type=tel], select, textarea {
-    width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccd;
-    border-radius: 8px; background: #fafbfc; }
-  textarea { min-height: 60px; resize: vertical; }
-  .dates { font-size: 13px; color: #444; background: #eef4ff; border-radius: 8px;
-           padding: 8px 10px; margin-top: 6px; line-height: 1.5; }
-  button { width: 100%; padding: 14px; font-size: 16px; font-weight: bold;
-           border: none; border-radius: 10px; margin-top: 12px; cursor: pointer; }
-  .b-save { background: #2f6fdb; color: #fff; }
-  .b-share { background: #1e9e4a; color: #fff; }
-  .b-copy { background: #eef0f3; color: #333; }
-  .b-clear { background: none; color: #999; font-size: 13px; padding: 6px; }
-  .ok { color: #1e9e4a; font-weight: bold; text-align: center; margin-top: 8px; }
-  .req { font-size: 12px; color: #c00; margin-top: 6px; display: none; }
-  h2 { font-size: 18px; }
-  .item { border-top: 1px solid #e5e7eb; padding: 8px 0; font-size: 14px; }
-  .item b { display: block; font-size: 15px; }
-  .st { color: #1e9e4a; font-size: 12px; }
-  .note { font-size: 13px; color: #666; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 22px; margin: 10px 0 4px; text-align: center; }
+  .sub { color: #555; font-size: 14px; margin-bottom: 12px; text-align: center; }
+  .framebox { background: #fff; border-radius: 12px; overflow: hidden;
+              box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  iframe { width: 100%; height: 1100px; border: 0; display: block; }
+  .note { font-size: 13px; color: #666; text-align: center; margin-top: 10px; }
+  .note a { color: #2f6fdb; }
 </style>
 </head>
 <body>
@@ -39,165 +22,14 @@
   <h1>Запись на вахту</h1>
   <div class="sub">ООО «Естественный выбор» • заполните заявку — руководитель свяжется с вами</div>
 
-  <div class="card">
-    <label>Фамилия, имя, отчество *</label>
-    <input type="text" id="fio" placeholder="Иванов Иван Иванович">
-
-    <label>Должность *</label>
-    <select id="pos">
-      <option>Повар-бригадир</option>
-      <option>Помощник повара</option>
-      <option>Другое (напишу в комментарии)</option>
-    </select>
-
-    <label>Телефон *</label>
-    <input type="tel" id="tel" placeholder="8 900 000-00-00">
-
-    <label>Направление *</label>
-    <select id="dir">
-      <option value="А">«А» — заезд 17-го числа</option>
-      <option value="Б">«Б» — заезд 20-го числа</option>
-    </select>
-    <div class="dates" id="dates"></div>
-
-    <label>Медосмотр</label>
-    <select id="med">
-      <option>Пройден</option>
-      <option>Нужна запись на медосмотр</option>
-      <option>Медкнижка действующая, есть</option>
-    </select>
-
-    <label>Комментарий</label>
-    <textarea id="cmt" placeholder="Например: готов выйти с 17-го, вопросы по документам"></textarea>
-
-    <button class="b-save" onclick="save()">Записаться на вахту</button>
-    <div class="req" id="req">Заполните ФИО и телефон — поля со звёздочкой.</div>
-    <div class="ok" id="ok" style="display:none">Заявка сохранена ✓</div>
+  <div class="framebox">
+    <iframe src="https://docs.google.com/forms/d/13YmpX6Izuk-3Upv-E1EfGh1BTLzihbWzO4kOaF-iojs/viewform?embedded=true"
+            title="Запись на вахту"></iframe>
   </div>
 
-  <div class="card">
-    <button class="b-share" onclick="share()">Отправить руководителю (в MAX)</button>
-    <div class="ok" id="cop" style="display:none">Скопировано — откройте MAX, вставьте в чат и отправьте ✓</div>
-    <div class="note" style="margin-top:8px">Нажмите кнопку — текст заявки скопируется. Затем откройте MAX, выберите чат с руководителем, удерживайте палец в поле сообщения — «Вставить» — отправить.</div>
-  </div>
-
-  <div class="card">
-    <h2>Мои заявки</h2>
-    <div id="list"></div>
-    <button class="b-copy" onclick="copyAll()">Скопировать все заявки</button>
-    <button class="b-clear" onclick="clearAll()">Очистить список</button>
+  <div class="note">
+    Форма не открывается? <a href="https://docs.google.com/forms/d/13YmpX6Izuk-3Upv-E1EfGh1BTLzihbWzO4kOaF-iojs/viewform">Открыть в отдельном окне</a>
   </div>
 </div>
-
-<script>
-function nextDates(dir){
-  var now = new Date();
-  var out = [];
-  var day = (dir === "А") ? 17 : 20;
-  var cur = new Date(now.getFullYear(), now.getMonth(), day);
-  if (cur < now) cur.setMonth(cur.getMonth() + 1);
-  while (out.length < 6){
-    out.push(cur.toLocaleDateString("ru-RU", {day:"2-digit", month:"long", year:"numeric"}));
-    cur.setMonth(cur.getMonth() + 1);
-  }
-  return out;
-}
-function showDates(){
-  var d = nextDates(document.getElementById("dir").value);
-  var txt = "Ближайшие заезды: " + d.slice(0,3).join(", ");
-  txt += ". Выезд через 30 смен — полный расчёт в день выезда.";
-  document.getElementById("dates").textContent = txt;
-}
-document.getElementById("dir").addEventListener("change", showDates);
-showDates();
-
-function get(){
-  try { return JSON.parse(localStorage.getItem("vahta") || "[]"); }
-  catch(e){ return []; }
-}
-function put(a){ localStorage.setItem("vahta", JSON.stringify(a)); }
-
-function save(){
-  var fio = document.getElementById("fio").value.trim();
-  var tel = document.getElementById("tel").value.trim();
-  var ok = fio && tel;
-  document.getElementById("req").style.display = ok ? "none" : "block";
-  document.getElementById("ok").style.display = "none";
-  if (!ok) return;
-  var a = get();
-  a.push({
-    fio: fio,
-    pos: document.getElementById("pos").value,
-    tel: tel,
-    dir: document.getElementById("dir").value,
-    med: document.getElementById("med").value,
-    cmt: document.getElementById("cmt").value.trim(),
-    date: new Date().toLocaleDateString("ru-RU"),
-    sent: false
-  });
-  put(a);
-  document.getElementById("fio").value = "";
-  document.getElementById("tel").value = "";
-  document.getElementById("cmt").value = "";
-  document.getElementById("ok").style.display = "block";
-  render();
-}
-
-function text(){
-  var a = get();
-  if (!a.length) return "Заявок пока нет.";
-  var t = "ЗАЯВКИ НА ВАХТУ (" + new Date().toLocaleDateString("ru-RU") + ")\n\n";
-  a.forEach(function(x, i){
-    t += (i+1) + ". " + x.fio + "\n   Должность: " + x.pos + "\n   Тел: " + x.tel +
-         "\n   Направление: «" + x.dir + "»\n   Медосмотр: " + x.med +
-         "\n   Дата заявки: " + x.date + (x.cmt ? "\n   Комментарий: " + x.cmt : "") + "\n\n";
-  });
-  return t;
-}
-
-function copyAll(){
-  var t = text();
-  var done = function(){
-    document.getElementById("cop").style.display = "block";
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(done).catch(function(){
-      var ta = document.createElement("textarea");
-      ta.value = t; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta); done();
-    });
-  } else {
-    var ta = document.createElement("textarea");
-    ta.value = t; document.body.appendChild(ta); ta.select();
-    document.execCommand("copy"); document.body.removeChild(ta); done();
-  }
-}
-
-function share(){
-  var a = get();
-  if (!a.length){ alert("Сначала заполните и сохраните заявку."); return; }
-  copyAll();
-  a.forEach(function(x){ x.sent = true; });
-  put(a);
-  render();
-}
-
-function clearAll(){
-  if (confirm("Удалить все заявки с этого телефона?")){ put([]); render(); }
-}
-
-function render(){
-  var a = get(), el = document.getElementById("list");
-  el.innerHTML = a.length ? "" : "<div class='note'>Пока пусто — заполните форму выше.</div>";
-  a.forEach(function(x){
-    var d = document.createElement("div");
-    d.className = "item";
-    d.innerHTML = "<b>" + x.fio + "</b>" + x.pos + ", направление «" + x.dir + "»" +
-      (x.sent ? " <span class='st'>Отправлена ✓</span>" : "");
-    el.appendChild(d);
-  });
-}
-render();
-</script>
 </body>
 </html>
