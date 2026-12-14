@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Запись на вахту — ООО «Естественный выбор»</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; }
+  body { background:#f2f4f7; color:#1c2733; padding-bottom:40px; }
+  header { background:#1e5b3f; color:#fff; padding:18px 16px 14px; }
+  header h1 { font-size:19px; font-weight:700; }
+  header p { font-size:13px; opacity:.85; margin-top:4px; }
+  .wrap { max-width:520px; margin:0 auto; padding:0 14px; }
+  .card { background:#fff; border-radius:14px; padding:18px 16px; margin-top:16px; box-shadow:0 1px 4px rgba(16,42,67,.08); }
+  h2 { font-size:16px; margin-bottom:12px; }
+  label { display:block; font-size:13px; font-weight:600; color:#44546a; margin:12px 0 5px; }
+  label:first-of-type { margin-top:0; }
+  input, select, textarea { width:100%; padding:11px 12px; font-size:15px; border:1.5px solid #d6dde6; border-radius:10px; background:#fafbfd; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#1e5b3f; background:#fff; }
+  .seg { display:flex; gap:8px; }
+  .seg button { flex:1; padding:11px 6px; font-size:14px; font-weight:600; border:1.5px solid #d6dde6; border-radius:10px; background:#fafbfd; color:#44546a; cursor:pointer; }
+  .seg button.on { border-color:#1e5b3f; background:#e7f2ec; color:#1e5b3f; }
+  .dates { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+  .dates button { text-align:left; padding:11px 12px; font-size:14px; border:1.5px solid #d6dde6; border-radius:10px; background:#fafbfd; cursor:pointer; }
+  .dates button.on { border-color:#1e5b3f; background:#e7f2ec; font-weight:600; }
+  .dates button small { display:block; color:#7b8794; font-size:12px; margin-top:2px; }
+  .btn { display:block; width:100%; padding:14px; margin-top:18px; font-size:16px; font-weight:700; border:none; border-radius:12px; background:#1e5b3f; color:#fff; cursor:pointer; }
+  .btn.green { background:#2e9e6b; }
+  .btn.gray { background:#e6ebf1; color:#44546a; font-weight:600; }
+  .hint { font-size:12px; color:#7b8794; margin-top:8px; line-height:1.45; }
+  .msg { display:none; margin-top:12px; padding:12px; border-radius:10px; font-size:14px; line-height:1.5; }
+  .msg.ok { display:block; background:#e7f2ec; color:#1e5b3f; }
+  .msg.err { display:block; background:#fdecec; color:#a33; }
+  .app-item { border:1.5px solid #e2e8f0; border-radius:10px; padding:10px 12px; margin-top:8px; font-size:13.5px; line-height:1.5; }
+  .app-item b { color:#1e5b3f; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:700; }
+  .b-a { background:#e7f2ec; color:#1e5b3f; } .b-b { background:#eef1fb; color:#3b55a8; }
+  .st-new { background:#fff3d6; color:#8a6d1a; } .st-sent { background:#e7f2ec; color:#1e5b3f; }
+  .row { display:flex; gap:8px; margin-top:8px; }
+  .row .btn { margin-top:0; padding:10px; font-size:13.5px; }
+  .tabs { display:flex; margin-top:14px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(16,42,67,.08); }
+  .tabs button { flex:1; padding:12px; font-size:14px; font-weight:600; border:none; background:none; color:#7b8794; cursor:pointer; }
+  .tabs button.on { background:#1e5b3f; color:#fff; }
+  footer { text-align:center; font-size:11px; color:#98a2ae; margin-top:22px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Запись на вахту</h1>
+    <p>ООО «Естественный выбор» · г. Нижневартовск</p>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="tabs">
+    <button id="tab-form" class="on" onclick="showTab('form')">Новая заявка</button>
+    <button id="tab-mine" onclick="showTab('mine')">Мои заявки</button>
+  </div>
+
+  <!-- ФОРМА -->
+  <div id="tab-form-page">
+  <div class="card">
+    <h2>Заявка на заезд</h2>
+
+    <label>Фамилия, имя, отчество</label>
+    <input id="fio" placeholder="Иванов Иван Иванович">
+
+    <label>Должность</label>
+    <select id="pos">
+      <option>Повар-бригадир</option>
+      <option>Помощник повара</option>
+      <option>Другое (укажите в комментарии)</option>
+    </select>
+
+    <label style="margin-top:14px">Направление</label>
+    <div class="seg">
+      <button id="dirA" class="on" onclick="pickDir('A')">«А» — заезд 17-го</button>
+      <button id="dirB" onclick="pickDir('B')">«Б» — заезд 20-го</button>
+    </div>
+
+    <label>Выберите дату заезда</label>
+    <div class="dates" id="dateList"></div>
+
+    <label>Телефон</label>
+    <input id="phone" inputmode="tel" placeholder="+7 900 000-00-00">
+
+    <label>Комментарий (необязательно)</label>
+    <textarea id="comm" rows="2" placeholder="Например: есть медкомиссия, готов выйти раньше"></textarea>
+
+    <button class="btn" onclick="saveApp()">Записаться на вахту</button>
+    <div id="formMsg" class="msg"></div>
+    <p class="hint">Первая смена — на следующий день после заезда. Аванс — после 15-й смены, полный расчёт и оплата межвахтового отдыха — в день выезда.</p>
+  </div>
+  </div>
+
+  <!-- МОИ ЗАЯВКИ -->
+  <div id="tab-mine-page" style="display:none">
+  <div class="card">
+    <h2>Мои заявки на этом телефоне</h2>
+    <div id="appList"></div>
+    <div class="row">
+      <button class="btn green" onclick="sendAll()">Отправить все руководителю</button>
+    </div>
+    <div class="row">
+      <button class="btn gray" onclick="clearAll()">Очистить список</button>
+    </div>
+    <p class="hint">Заявки хранятся только на этом телефоне. Отправьте их руководителю через мессенджер — он получит их обычным сообщением.</p>
+  </div>
+  </div>
+
+  <footer>Запись через приложение не заменяет оформление: после подтверждения заявки руководителем вы проходите медосмотр в аккредитованной клинике и получаете пропуск на объект.</footer>
+</div>
+
+<script>
+// === НАСТРОЙКА: впишите сюда телефон руководителя (только цифры, с 7) ===
+var MANAGER_PHONE = "";
+var MANAGER_TG = ""; // например "@dyachenko" — тогда кнопка откроет Telegram
+
+var dir = 'A';
+var pickedDate = '';
+
+function fmt(d){ var m=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']; return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear(); }
+function nextDates(day){ var out=[], d=new Date(); for(var i=0;i<6;i++){ var x=new Date(d.getFullYear(), d.getMonth(), day); if(x<=d){ x=new Date(d.getFullYear(), d.getMonth()+1, day);} out.push(x); d=new Date(x.getFullYear(), x.getMonth()+1, 1); while(out.length< i+1){} d=x; } // dedup
+  var seen={}, res=[]; out.forEach(function(x){ var k=x.toISOString(); if(!seen[k]){seen[k]=1; res.push(x);} }); return res.slice(0,6); }
+
+function renderDates(){
+  var list=document.getElementById('dateList'); list.innerHTML='';
+  var arr = dir==='A' ? nextDates(17) : nextDates(20);
+  arr.forEach(function(d){
+    var end=new Date(d.getTime()); end.setMonth(end.getMonth()+1); end.setDate(end.getDate()-1);
+    var b=document.createElement('button');
+    b.innerHTML = fmt(d)+' <small>выезд '+fmt(end)+' · 30 смен</small>';
+    b.onclick=function(){ pickedDate=d.toISOString().slice(0,10); [].forEach.call(list.children,function(c){c.classList.remove('on');}); b.classList.add('on'); };
+    list.appendChild(b);
+  });
+}
+function pickDir(d){ dir=d; pickedDate=''; document.getElementById('dirA').classList.toggle('on',d==='A'); document.getElementById('dirB').classList.toggle('on',d==='B'); renderDates(); }
+function showTab(t){
+  document.getElementById('tab-form').classList.toggle('on',t==='form');
+  document.getElementById('tab-mine').classList.toggle('on',t==='mine');
+  document.getElementById('tab-form-page').style.display = t==='form'?'block':'none';
+  document.getElementById('tab-mine-page').style.display = t==='mine'?'block':'none';
+  if(t==='mine') renderMine();
+}
+function getApps(){ try{ return JSON.parse(localStorage.getItem('vahta_apps')||'[]'); }catch(e){ return []; } }
+function saveApp(){
+  var fio=document.getElementById('fio').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var msg=document.getElementById('formMsg');
+  if(fio.length<5 || pickedDate=='' || phone.length<10){ msg.className='msg err'; msg.textContent='Заполните ФИО, телефон и выберите дату заезда.'; return; }
+  var apps=getApps();
+  apps.push({fio:fio, pos:document.getElementById('pos').value, dir:dir, date:pickedDate, phone:phone, comm:document.getElementById('comm').value.trim(), ts:Date.now(), status:'new'});
+  localStorage.setItem('vahta_apps', JSON.stringify(apps));
+  msg.className='msg ok'; msg.textContent='Заявка сохранена. Теперь отправьте её руководителю — во вкладке «Мои заявки».';
+  document.getElementById('fio').value=''; document.getElementById('phone').value=''; document.getElementById('comm').value='';
+}
+function renderMine(){
+  var apps=getApps(), box=document.getElementById('appList');
+  if(!apps.length){ box.innerHTML='<p class="hint">Пока заявок нет. Заполните форму на первой вкладке.</p>'; return; }
+  box.innerHTML='';
+  apps.forEach(function(a,i){
+    var d=new Date(a.date+'T00:00:00');
+    var div=document.createElement('div'); div.className='app-item';
+    div.innerHTML='<b>'+a.fio+'</b> · '+a.pos+'<br><span class="badge '+(a.dir==='A'?'b-a':'b-b')+'">«'+a.dir+'»</span> заезд '+fmt(d)+'<br>тел. '+a.phone+(a.comm?'<br>комментарий: '+a.comm:'')+'<br><span class="badge '+(a.status==='sent'?'st-sent':'st-new')+'">'+(a.status==='sent'?'отправлена':'не отправлена')+'</span>';
+    box.appendChild(div);
+  });
+}
+function appText(a){
+  var d=new Date(a.date+'T00:00:00');
+  return 'ЗАЯВКА НА ВАХТУ\nФИО: '+a.fio+'\nДолжность: '+a.pos+'\nНаправление: «'+a.dir+'»\nЗаезд: '+fmt(d)+'\nТелефон: '+a.phone+(a.comm?'\nКомментарий: '+a.comm:'');
+}
+function sendAll(){
+  var apps=getApps(); if(!apps.length){ return; }
+  var text=apps.filter(function(a){return a.status!=='sent';}).map(appText).join('\n\n———\n\n');
+  if(!text){ alert('Все заявки уже отправлены.'); return; }
+  var url='https://wa.me/'+(MANAGER_PHONE?MANAGER_PHONE:'')+'?text='+encodeURIComponent(text);
+  if(MANAGER_TG) url='https://t.me/share/url?url='+encodeURIComponent(' ')+'&text='+encodeURIComponent(text);
+  apps.forEach(function(a){ if(a.status!=='sent') a.status='sent'; });
+  localStorage.setItem('vahta_apps', JSON.stringify(apps));
+  window.open(url,'_blank');
+}
+function clearAll(){ if(confirm('Удалить все заявки с этого телефона?')){ localStorage.removeItem('vahta_apps'); renderMine(); } }
+renderDates();
+</script>
+</body>
+</html>
