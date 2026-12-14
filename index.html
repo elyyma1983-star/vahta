@@ -10,6 +10,16 @@
   .wrap { max-width: 520px; margin: 0 auto; padding: 12px; }
   h1 { font-size: 22px; margin: 10px 0 4px; text-align: center; }
   .sub { color: #555; font-size: 14px; margin-bottom: 12px; text-align: center; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .vac { border-top: 1px solid #e5e7eb; padding: 10px 2px; font-size: 15px; line-height: 1.5; }
+  .vac b { font-size: 16px; }
+  .vac .open { color: #1e9e4a; font-weight: bold; }
+  .vac .full { color: #c00; font-weight: bold; }
+  .dates { font-size: 13px; color: #444; background: #eef4ff; border-radius: 8px;
+           padding: 8px 10px; margin-top: 8px; line-height: 1.5; }
+  .upd { font-size: 12px; color: #999; text-align: right; margin-top: 6px; }
   .framebox { background: #fff; border-radius: 12px; overflow: hidden;
               box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   iframe { width: 100%; height: 1100px; border: 0; display: block; }
@@ -21,6 +31,42 @@
 <div class="wrap">
   <h1>Запись на вахту</h1>
   <div class="sub">ООО «Естественный выбор» • заполните заявку — руководитель свяжется с вами</div>
+
+  <!-- ================= БЛОК ВАКАНСИЙ: меняете текст только здесь ================= -->
+  <div class="card">
+    <h2>Свободные вакансии</h2>
+
+    <!-- ВАКАНСИЯ 1. Статус: open = набор идёт, full = места заняты -->
+    <div class="vac">
+      <b>Повар-бригадир</b> — направление «А» (заезд 17-го)<br>
+      Свободных мест: <span class="open">2</span>
+    </div>
+
+    <!-- ВАКАНСИЯ 2 -->
+    <div class="vac">
+      <b>Повар-бригадир</b> — направление «Б» (заезд 20-го)<br>
+      Свободных мест: <span class="open">1</span>
+    </div>
+
+    <!-- ВАКАНСИЯ 3. Пример закрытой: замените open на full и текст на «Места заняты» -->
+    <div class="vac">
+      <b>Помощник повара</b> — направление «А» (заезд 17-го)<br>
+      Свободных мест: <span class="open">4</span>
+    </div>
+
+    <div class="vac">
+      <b>Помощник повара</b> — направление «Б» (заезд 20-го)<br>
+      Свободных мест: <span class="full">Места заняты</span>
+    </div>
+
+    <div class="dates">
+      График: вахта 30 дней, межвахтовый отдых 30 дней.<br>
+      Заезды: «А» — 17-го числа, «Б» — 20-го числа каждого месяца.<br>
+      Аванс — 20-го числа, расчёт — 5-го числа.
+    </div>
+    <div class="upd">Обновлено: 14.12.2026</div>
+  </div>
+  <!-- ================= КОНЕЦ БЛОКА ВАКАНСИЙ ================= -->
 
   <div class="framebox">
     <iframe src="https://docs.google.com/forms/d/13YmpX6Izuk-3Upv-E1EfGh1BTLzihbWzO4kOaF-iojs/viewform?embedded=true"
